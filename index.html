@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Навайбкодил: мои проекты</title>
+<meta name="description" content="Проекты, которые я сделал с помощью ИИ для своих жизненных задач.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%232C2C2C' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23FCD758' d='M1 3h6v4H1z'/%3E%3Cpath fill='%23BC2C2C' d='M1 1h6v1H1z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700..900&family=Open+Sans:wght@400..900&display=swap">
+
+<script>
+/* ============================================================
+   ВСЁ, ЧТО НУЖНО МЕНЯТЬ, СОБРАНО ЗДЕСЬ
+   Пустое поле "" на сайте показывается как место под заполнение.
+   ============================================================ */
+const SITE = {
+  name:   "fredodev",   // ваше имя или ник
+  github: "https://github.com/lofigym",   // "https://github.com/ваш-ник"
+  email:  "fredodev@proton.me"    // "you@example.com"
+};
+
+/* Один проект = один блок { ... }, между блоками запятая.
+   potential: true  -> метка «Вижу коммерческий потенциал»
+   potential: false -> метка «Для себя»
+   image: путь к скриншоту, например "project.png" (файл лежит рядом).
+          Если пусто, рисуется обложка-заглушка.               */
+const PROJECTS = [
+  {
+    title: "LofiGym",
+    text: "Мой первый проект: бесплатное приложение для домашних тренировок под lofi-радио. В режиме колоды масть карты задаёт упражнение, а её ранг — число повторений. В круговом режиме приложение само строит пирамиду из пяти подходов и отсчитывает отдых. Ставится на телефон и компьютер, работает офлайн, без аккаунтов и рекламы.",
+    potential: false,
+    image: "lofigym.jpg",
+    link: "https://lofigym.neocities.org",
+    code: ""
+  }
+  /* Следующий проект: поставьте запятую после } выше и вставьте
+  {
+    title: "", text: "", potential: false, image: "", link: "", code: ""
+  }
+  */
+];
+</script>
+
+<style>
+@view-transition { navigation: auto; }
+
+:root {
+  --red: #BC2C2C; --blue: #5DA4C9; --yellow: #FCD758;
+  --beige: #F5F1E3; --ink: #2C2C2C;
+  --head: "Montserrat", "Arial Black", sans-serif;
+  --body: "Open Sans", Arial, sans-serif;
+  --pad: clamp(20px, 5vw, 72px);
+  --gap: clamp(72px, 10vw, 136px);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--beige); color: var(--ink); font: 400 17px/1.6 var(--body); overflow-x: clip; }
+a { color: inherit; }
+a:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+.hero a:focus-visible, footer a:focus-visible { outline-color: var(--yellow); }
+svg, img { display: block; width: 100%; }
+
+h1, h2, h3 { font-family: var(--head); font-weight: 900; line-height: .85; letter-spacing: -.05em; text-transform: uppercase; }
+h2 { font-size: clamp(44px, 8vw, 112px); }
+.label { font-size: 10px; font-weight: 900; line-height: 1.6; letter-spacing: .1em; text-transform: uppercase; }
+.todo { border: 2px dashed currentColor; padding: 2px 8px; }
+
+/* Шапка */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap;
+  padding: 16px var(--pad); border-bottom: 12px solid var(--ink); }
+.top nav { display: flex; gap: 8px 24px; }
+.top nav a { padding: 8px 0; text-decoration: none; border-bottom: 3px solid transparent; }
+.top nav a:hover { border-color: var(--red); }
+
+/* Первый экран */
+.hero { background: var(--red); color: var(--beige); padding: clamp(40px, 5vw, 72px) var(--pad) var(--gap); }
+.hero h1 { font-size: 10.7vw; margin-left: -.04em; white-space: nowrap; }
+.hero-grid { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(40px, 6vw, 96px); margin-top: clamp(36px, 4.5vw, 64px); align-items: start; }
+.lead { font-size: clamp(20px, 1.9vw, 27px); font-weight: 600; line-height: 1.45; max-width: 24em; }
+.btn { display: inline-block; margin-top: 32px; padding: 18px 28px; background: var(--yellow); color: var(--ink);
+  border: 4px solid var(--ink); font: 900 16px/1 var(--head); letter-spacing: -.02em; text-transform: uppercase; text-decoration: none; }
+.btn:hover { background: var(--beige); }
+.art { border: 12px solid var(--ink); margin-right: 20px; box-shadow: 20px 20px 0 var(--ink); }
+
+/* Серое в цветное */
+.gray { filter: grayscale(100%); transition: filter 500ms ease-in-out; }
+.art:hover .gray, .card:hover .gray, .card:focus-within .gray { filter: none; }
+@media (hover: none) { .gray { filter: none; } }
+
+/* Бегущая строка */
+.marquee { background: var(--yellow); border-block: 12px solid var(--ink); overflow: hidden; }
+.track { display: flex; width: max-content; animation: run 36s linear infinite; }
+.marquee:hover .track { animation-play-state: paused; }
+.track ul { display: flex; list-style: none; padding: 0; }
+.track li { display: flex; align-items: center; white-space: nowrap; padding: 18px 0;
+  font: 900 clamp(22px, 2.6vw, 36px)/1 var(--head); letter-spacing: -.05em; text-transform: uppercase; }
+.track li::after { content: ""; width: .6em; height: .6em; margin: 0 1em; background: var(--red); }
+@keyframes run { to { transform: translateX(-50%); } }
+
+/* Обо мне */
+.about { background: var(--blue); padding: var(--gap) var(--pad); display: grid; grid-template-columns: 5fr 6fr; gap: clamp(40px, 6vw, 96px); }
+.about .text { max-width: 62ch; font-size: 18px; font-weight: 500; }
+.about .text p + p { margin-top: 1.2em; }
+.about .text p:first-child { font-size: clamp(21px, 2vw, 27px); font-weight: 600; line-height: 1.45; }
+
+/* Проекты */
+.projects { padding: var(--gap) var(--pad); border-top: 12px solid var(--ink); }
+.projects > p { max-width: 58ch; margin-top: 28px; font-size: 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 64px 56px; margin: 56px 20px 20px 0; }
+.card { display: flex; flex-direction: column; background: var(--beige); border: 4px solid var(--ink); box-shadow: 20px 20px 0 var(--ink); }
+.cover { border-bottom: 4px solid var(--ink); aspect-ratio: 16/10; overflow: hidden; }
+.cover > * { height: 100%; object-fit: cover; }
+.card-in { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 24px; }
+.card h3 { font-size: 30px; line-height: .95; overflow-wrap: anywhere; }
+.card p { margin: 16px 0 24px; }
+.tag { padding: 4px 10px; border: 2px solid var(--ink); margin-bottom: 18px; }
+.tag.yes { background: var(--yellow); }
+.links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 20px; font-weight: 600; }
+.links a { text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.links a:hover { color: var(--red); }
+
+/* Пока проект один, карточка разворачивается на всю ширину */
+@media (min-width: 821px) {
+  .card:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: 6fr 5fr; }
+  .card:only-child .cover { aspect-ratio: auto; min-height: 400px; border-bottom: 0; border-right: 4px solid var(--ink); position: relative; }
+  .card:only-child .cover > * { position: absolute; inset: 0; }
+  .card:only-child .card-in { padding: clamp(28px, 3.5vw, 52px); }
+  .card:only-child h3 { font-size: clamp(40px, 4.6vw, 64px); }
+}
+
+/* Контакты */
+footer { background: var(--ink); color: var(--beige); padding: var(--gap) var(--pad) 40px; }
+.contacts { display: flex; flex-wrap: wrap; gap: 16px 40px; margin-top: 40px; font-size: clamp(18px, 2vw, 26px); font-weight: 600; }
+.contacts a { text-decoration-color: var(--yellow); text-decoration-thickness: 4px; text-underline-offset: 8px; overflow-wrap: anywhere; }
+.contacts a:hover { color: var(--yellow); }
+.end { margin-top: 88px; }
+
+@media (max-width: 820px) {
+  .hero-grid, .about { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 10.6vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .track { animation: none; }
+  .gray { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="top label">
+  <span data-name></span>
+  <nav aria-label="Разделы">
+    <a href="#about">Обо мне</a>
+    <a href="#projects">Проекты</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Навайбкодил</h1>
+    <div class="hero-grid">
+      <div>
+        <p class="lead">Здесь лежат проекты, которые я сделал с помощью ИИ. Каждый начинался с моей собственной жизненной задачи.</p>
+        <a class="btn" href="#projects">Смотреть проекты</a>
+      </div>
+      <div class="art">
+        <svg class="gray" viewBox="0 0 640 400" role="img" aria-label="Старый компьютер: на экране окно с кодом и игра">
+          <path fill="#5DA4C9" d="M0 0h640v400H0z"/>
+          <circle cx="520" cy="120" r="170" fill="#FCD758"/>
+          <path fill="#BC2C2C" d="M0 330h640v70H0z"/>
+          <g stroke="#2C2C2C" stroke-width="8">
+            <path fill="#F5F1E3" d="M150 36h340v246H150z"/>
+            <path fill="#2C2C2C" d="M178 64h284v178H178z"/>
+            <path fill="#F5F1E3" d="M250 282h140v30H250zM126 312h388v54H126z"/>
+          </g>
+          <path fill="#BC2C2C" d="M440 256h22v12h-22z"/>
+          <!-- окно с кодом -->
+          <path fill="#F5F1E3" d="M194 80h126v110H194z"/>
+          <path fill="#BC2C2C" d="M194 80h126v18H194z"/>
+          <path fill="#FCD758" d="M304 84h10v10h-10z"/>
+          <path fill="#2C2C2C" d="M204 110h46v8h-46zM218 126h74v8h-74zM218 142h52v8h-52zM204 158h30v8h-30z"/>
+          <path fill="#5DA4C9" d="M256 110h34v8h-34zM276 142h28v8h-28z"/>
+          <!-- игра -->
+          <path fill="#5DA4C9" d="M336 116h110v110H336z"/>
+          <path fill="#FCD758" d="M346 196h20v20h-20zM368 196h20v20h-20zM390 196h20v20h-20zM390 174h20v20h-20zM390 152h20v20h-20z"/>
+          <path fill="#BC2C2C" d="M390 126h20v20h-20z"/>
+          <!-- клавиши -->
+          <path fill="none" stroke="#2C2C2C" stroke-width="12" stroke-dasharray="18 8" d="M146 330h348M146 348h348"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+  <section class="about" id="about">
+    <h2>Обо мне</h2>
+    <div class="text">
+      <p>Интерес к операционным системам, играм и разработке был у меня с самого детства, но ряд факторов не дал мне связать профессиональную жизнь с айти.</p>
+      <p>Я не из тех, кто одобряет использование ИИ везде, но я рад его появлению (по крайней мере, пока он не лишит меня работы&nbsp;:-)). Для меня он стал помощником, который помогает воплотить мои идеи во что-то реальное.</p>
+      <p>Я использую ИИ и для разработки решений в своей профессиональной жизни, но этими проектами, понятно, поделиться тут не могу. Остальное, что я навайбкодил, будет лежать на этом сайте.</p>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <h2>Проекты</h2>
+    <p>Эти проекты в первую очередь делались под мои жизненные задачи и не задумывались как что-то коммерческое. В некоторых я вижу коммерческий потенциал и был бы рад его реализовать. В описании таких проектов я говорю об этом открыто.</p>
+    <div class="cards" id="cards"></div>
+  </section>
+</main>
+
+<footer id="contacts">
+  <h2>Контакты</h2>
+  <div class="contacts" id="links"></div>
+  <p class="label end" data-name></p>
+</footer>
+
+<script>
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text) n.textContent = text;
+  return n;
+};
+const link = (href, text) => { const a = el("a", "", text); a.href = href; return a; };
+
+document.querySelectorAll("[data-name]").forEach(n =>
+  n.append(SITE.name || el("span", "todo", "Ваше имя")));
+
+document.getElementById("links").append(
+  SITE.github ? link(SITE.github, "GitHub") : el("span", "todo", "Ссылка на GitHub"),
+  SITE.email ? link("mailto:" + SITE.email, SITE.email) : el("span", "todo", "Почта"));
+
+// Две одинаковые половины дают бесшовную бегущую строку
+const words = ["Операционные системы", "Игры", "Разработка", "Идеи", "Жизненные задачи"];
+for (let half = 0; half < 2; half++) {
+  const ul = el("ul");
+  [...words, ...words].forEach(w => ul.append(el("li", "", w)));
+  document.getElementById("track").append(ul);
+}
+
+// Обложки-заглушки для проектов без скриншота
+const COVERS = [
+  '<path fill="#FCD758" d="M0 0h320v200H0z"/><path fill="#2C2C2C" d="M70 40h180v120H70z"/><path fill="#F5F1E3" d="M78 68h164v84H78z"/><path fill="#BC2C2C" d="M78 48h164v14H78z"/><circle cx="160" cy="110" r="28" fill="#5DA4C9"/>',
+  '<path fill="#5DA4C9" d="M0 0h320v200H0z"/><path fill="#2C2C2C" d="M60 50h200v100H60z"/><path fill="#F5F1E3" d="M95 72h22v17h17v22h-17v17H95v-17H78V89h17z"/><circle cx="196" cy="112" r="15" fill="#BC2C2C"/><circle cx="230" cy="88" r="15" fill="#FCD758"/>',
+  '<path fill="#BC2C2C" d="M0 0h320v200H0z"/><path fill="none" stroke="#F5F1E3" stroke-width="22" d="M118 48l-52 52 52 52M202 48l52 52-52 52"/><path stroke="#FCD758" stroke-width="22" d="M178 40l-36 120"/>'
+];
+
+PROJECTS.forEach((p, i) => {
+  const card = el("article", "card"), cover = el("div", "cover"), box = el("div", "card-in");
+  const stub = '<svg class="gray" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + COVERS[i % COVERS.length] + '</svg>';
+  if (p.image) {
+    const img = el("img", "gray");
+    img.src = p.image; img.alt = "Скриншот: " + p.title; img.loading = "lazy";
+    cover.append(img);
+    img.onerror = () => cover.innerHTML = stub;
+  } else {
+    cover.innerHTML = stub;
+  }
+  const links = el("div", "links");
+  if (p.link) links.append(link(p.link, "Открыть проект"));
+  if (p.code) links.append(link(p.code, "Код на GitHub"));
+  if (!p.link && !p.code) links.append(el("span", "label todo", "Ссылка на проект"));
+  box.append(
+    el("span", "label tag" + (p.potential ? " yes" : ""), p.potential ? "Вижу коммерческий потенциал" : "Для себя"),
+    el("h3", "", p.title), el("p", "", p.text), links);
+  card.append(cover, box);
+  document.getElementById("cards").append(card);
+});
+</script>
+</body>
+</html>
