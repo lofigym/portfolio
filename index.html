@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Навайбкодил: мои проекты</title>
-<meta name="description" content="Проекты, которые я сделал с помощью ИИ для своих жизненных задач.">
+<meta name="description" content="Проекты, которые я сделал с помощью ИИ для своих жизненных задач. Projects I built with AI for my own everyday needs.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%232C2C2C' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23FCD758' d='M1 3h6v4H1z'/%3E%3Cpath fill='%23BC2C2C' d='M1 1h6v1H1z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,34 +13,85 @@
 <script>
 /* ============================================================
    ВСЁ, ЧТО НУЖНО МЕНЯТЬ, СОБРАНО ЗДЕСЬ
-   Пустое поле "" на сайте показывается как место под заполнение.
+   Тексты, которые зависят от языка, пишутся парой:
+   { ru: "по-русски", en: "in English" }
+   Если для обоих языков одно и то же (ссылка, картинка),
+   можно написать просто строку.
    ============================================================ */
 const SITE = {
-  name:   "fredodev",   // ваше имя или ник
-  github: "https://github.com/lofigym",   // "https://github.com/ваш-ник"
-  email:  "fredodev@proton.me"    // "you@example.com"
+  name:   "fredodev",
+  github: "https://github.com/lofigym",
+  email:  "fredodev@proton.me"
 };
 
 /* Один проект = один блок { ... }, между блоками запятая.
    potential: true  -> метка «Вижу коммерческий потенциал»
    potential: false -> метка «Для себя»
-   image: путь к скриншоту, например "project.png" (файл лежит рядом).
-          Если пусто, рисуется обложка-заглушка.               */
+   image: скриншот, файл лежит рядом с index.html.
+          Если пусто, рисуется обложка-заглушка.
+   link / linkText: главная кнопка проекта (linkText можно не писать)
+   code: ссылка на код на GitHub (можно оставить "")            */
 const PROJECTS = [
   {
     title: "LofiGym",
-    text: "Мой первый проект: бесплатное приложение для домашних тренировок под lofi-радио. В режиме колоды масть карты задаёт упражнение, а её ранг — число повторений. В круговом режиме приложение само строит пирамиду из пяти подходов и отсчитывает отдых. Ставится на телефон и компьютер, работает офлайн, без аккаунтов и рекламы.",
+    text: {
+      ru: "Мой первый проект: бесплатное приложение для домашних тренировок под lofi-радио. В режиме колоды масть карты задаёт упражнение, а её ранг — число повторений. В круговом режиме приложение само строит пирамиду из пяти подходов и отсчитывает отдых. Ставится на телефон и компьютер, работает офлайн, без аккаунтов и рекламы.",
+      en: "My first project: a free home-workout app with lofi radio in the background. In deck mode, a card's suit picks the exercise and its rank sets the reps. In circuit mode, the app builds a five-set pyramid and times your rest. It installs on a phone or computer, works offline, and has no accounts or ads."
+    },
     potential: false,
-    image: "lofigym.jpg",
-    link: "https://lofigym.neocities.org",
+    image: { ru: "lofigym.jpg", en: "lofigym-en.jpg" },
+    link:  { ru: "https://lofigym.neocities.org", en: "https://lofigym.neocities.org/index_en.html" },
     code: ""
-  }
-  /* Следующий проект: поставьте запятую после } выше и вставьте
+  },
   {
-    title: "", text: "", potential: false, image: "", link: "", code: ""
+    title: "MOVE",
+    text: {
+      ru: "Бесплатное приложение для Android, которое собирает тренировку с собственным весом под выбранные зоны тела, время и уровень. Показывает упражнения на анимированных схемах, само ведёт таймер и следит, чтобы нагрузка была сбалансированной. Работает без интернета, рекламы и регистрации.",
+      en: "A free Android app that builds a bodyweight workout around the body areas, time and level you choose. It shows each exercise as an animated figure, runs the timer for you and tracks how balanced your training is. It works offline, with no ads and no account."
+    },
+    potential: false,
+    image: { ru: "move-ru.jpg", en: "move-en.jpg" },
+    link: "https://github.com/lofigym/move/releases",
+    linkText: { ru: "Скачать APK", en: "Download the APK" },
+    code: "https://github.com/lofigym/move"
   }
-  */
 ];
+
+/* Тексты самой страницы */
+const T = {
+  ru: {
+    title: "Навайбкодил: мои проекты",
+    nav: "Разделы", about: "Обо мне", projects: "Проекты", contacts: "Контакты",
+    h1: "Навайбкодил",
+    lead: "Здесь лежат проекты, которые я сделал с помощью ИИ. Каждый начинался с моей собственной жизненной задачи.",
+    btn: "Смотреть проекты",
+    art: "Старый компьютер: на экране окно с кодом и игра",
+    marquee: ["Операционные системы", "Игры", "Разработка", "Идеи", "Жизненные задачи"],
+    a1: "Интерес к операционным системам, играм и разработке был у меня с самого детства, но ряд факторов не дал мне связать профессиональную жизнь с айти.",
+    a2: "Я не из тех, кто одобряет использование ИИ везде, но я рад его появлению (по крайней мере, пока он не лишит меня работы :-)). Для меня он стал помощником, который помогает воплотить мои идеи во что-то реальное.",
+    a3: "Я использую ИИ и для разработки решений в своей профессиональной жизни, но этими проектами, понятно, поделиться тут не могу. Остальное, что я навайбкодил, будет лежать на этом сайте.",
+    pIntro: "Эти проекты в первую очередь делались под мои жизненные задачи и не задумывались как что-то коммерческое. В некоторых я вижу коммерческий потенциал и был бы рад его реализовать. В описании таких проектов я говорю об этом открыто.",
+    forMe: "Для себя", potential: "Вижу коммерческий потенциал",
+    open: "Открыть проект", code: "Код на GitHub", shot: "Скриншот: ",
+    todoName: "Ваше имя", todoGithub: "Ссылка на GitHub", todoEmail: "Почта", todoLink: "Ссылка на проект"
+  },
+  en: {
+    title: "Vibe-coded: my projects",
+    nav: "Sections", about: "About me", projects: "Projects", contacts: "Contacts",
+    h1: "Vibe-coded",
+    lead: "These are the projects I've built with AI. Each one started with a real problem from my own life.",
+    btn: "See the projects",
+    art: "An old computer with a code window and a game on screen",
+    marquee: ["Operating systems", "Games", "Development", "Ideas", "Everyday problems"],
+    a1: "I've been into operating systems, games and development since I was a kid, but a number of things kept me from making IT my profession.",
+    a2: "I'm not one of those people who wants AI everywhere, but I'm glad it came along (at least until it takes my job :-)). For me it has become a helper that turns my ideas into something real.",
+    a3: "I also use AI to build solutions in my day job, but for obvious reasons I can't share those projects here. Everything else I've vibe-coded will live on this site.",
+    pIntro: "These projects were made first of all for my own everyday needs and were never meant to be commercial. In some of them I do see commercial potential and would be glad to develop it. When that's the case, the project description says so openly.",
+    forMe: "Made for me", potential: "I see commercial potential",
+    open: "Open the project", code: "Code on GitHub", shot: "Screenshot: ",
+    todoName: "Your name", todoGithub: "GitHub link", todoEmail: "Email", todoLink: "Project link"
+  }
+};
 </script>
 
 <style>
@@ -68,6 +119,13 @@ h2 { font-size: clamp(44px, 8vw, 112px); }
 .todo { border: 2px dashed currentColor; padding: 2px 8px; }
 
 /* Шапка */
+.right { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; }
+.langs { display: flex; border: 3px solid var(--ink); }
+.langs button { font: inherit; letter-spacing: inherit; color: var(--ink); background: none; border: 0; padding: 7px 10px; cursor: pointer; }
+.langs button + button { border-left: 3px solid var(--ink); }
+.langs button[aria-pressed="true"] { background: var(--ink); color: var(--beige); }
+.langs button:not([aria-pressed="true"]):hover { background: var(--yellow); }
+.langs button:focus-visible { outline: 4px solid var(--red); outline-offset: 2px; }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap;
   padding: 16px var(--pad); border-bottom: 12px solid var(--ink); }
 .top nav { display: flex; gap: 8px 24px; }
@@ -76,7 +134,7 @@ h2 { font-size: clamp(44px, 8vw, 112px); }
 
 /* Первый экран */
 .hero { background: var(--red); color: var(--beige); padding: clamp(40px, 5vw, 72px) var(--pad) var(--gap); }
-.hero h1 { font-size: 10.7vw; margin-left: -.04em; white-space: nowrap; }
+.hero h1 { font-size: var(--h1, 10.7vw); margin-left: -.04em; white-space: nowrap; }
 .hero-grid { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(40px, 6vw, 96px); margin-top: clamp(36px, 4.5vw, 64px); align-items: start; }
 .lead { font-size: clamp(20px, 1.9vw, 27px); font-weight: 600; line-height: 1.45; max-width: 24em; }
 .btn { display: inline-block; margin-top: 32px; padding: 18px 28px; background: var(--yellow); color: var(--ink);
@@ -99,6 +157,8 @@ h2 { font-size: clamp(44px, 8vw, 112px); }
 .track li::after { content: ""; width: .6em; height: .6em; margin: 0 1em; background: var(--red); }
 @keyframes run { to { transform: translateX(-50%); } }
 
+:lang(en) .hero h1 { --h1: 14.2vw; --h1m: 14.2vw; }
+
 /* Обо мне */
 .about { background: var(--blue); padding: var(--gap) var(--pad); display: grid; grid-template-columns: 5fr 6fr; gap: clamp(40px, 6vw, 96px); }
 .about .text { max-width: 62ch; font-size: 18px; font-weight: 500; }
@@ -108,7 +168,7 @@ h2 { font-size: clamp(44px, 8vw, 112px); }
 /* Проекты */
 .projects { padding: var(--gap) var(--pad); border-top: 12px solid var(--ink); }
 .projects > p { max-width: 58ch; margin-top: 28px; font-size: 18px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 64px 56px; margin: 56px 20px 20px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 64px 56px; margin: 56px 20px 20px 0; }
 .card { display: flex; flex-direction: column; background: var(--beige); border: 4px solid var(--ink); box-shadow: 20px 20px 0 var(--ink); }
 .cover { border-bottom: 4px solid var(--ink); aspect-ratio: 16/10; overflow: hidden; }
 .cover > * { height: 100%; object-fit: cover; }
@@ -139,7 +199,7 @@ footer { background: var(--ink); color: var(--beige); padding: var(--gap) var(--
 
 @media (max-width: 820px) {
   .hero-grid, .about { grid-template-columns: 1fr; }
-  .hero h1 { font-size: 10.6vw; }
+  .hero h1 { font-size: var(--h1m, 10.6vw); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -152,23 +212,29 @@ footer { background: var(--ink); color: var(--beige); padding: var(--gap) var(--
 
 <header class="top label">
   <span data-name></span>
-  <nav aria-label="Разделы">
-    <a href="#about">Обо мне</a>
-    <a href="#projects">Проекты</a>
-    <a href="#contacts">Контакты</a>
-  </nav>
+  <div class="right">
+    <nav data-t-label="nav">
+      <a href="#about" data-t="about"></a>
+      <a href="#projects" data-t="projects"></a>
+      <a href="#contacts" data-t="contacts"></a>
+    </nav>
+    <div class="langs" role="group" aria-label="Language / Язык">
+      <button type="button" data-lang="ru" lang="ru">RU</button>
+      <button type="button" data-lang="en" lang="en">EN</button>
+    </div>
+  </div>
 </header>
 
 <main>
   <section class="hero">
-    <h1>Навайбкодил</h1>
+    <h1 data-t="h1"></h1>
     <div class="hero-grid">
       <div>
-        <p class="lead">Здесь лежат проекты, которые я сделал с помощью ИИ. Каждый начинался с моей собственной жизненной задачи.</p>
-        <a class="btn" href="#projects">Смотреть проекты</a>
+        <p class="lead" data-t="lead"></p>
+        <a class="btn" href="#projects" data-t="btn"></a>
       </div>
       <div class="art">
-        <svg class="gray" viewBox="0 0 640 400" role="img" aria-label="Старый компьютер: на экране окно с кодом и игра">
+        <svg class="gray" viewBox="0 0 640 400" role="img" data-t-label="art">
           <path fill="#5DA4C9" d="M0 0h640v400H0z"/>
           <circle cx="520" cy="120" r="170" fill="#FCD758"/>
           <path fill="#BC2C2C" d="M0 330h640v70H0z"/>
@@ -198,28 +264,29 @@ footer { background: var(--ink); color: var(--beige); padding: var(--gap) var(--
   <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
 
   <section class="about" id="about">
-    <h2>Обо мне</h2>
+    <h2 data-t="about"></h2>
     <div class="text">
-      <p>Интерес к операционным системам, играм и разработке был у меня с самого детства, но ряд факторов не дал мне связать профессиональную жизнь с айти.</p>
-      <p>Я не из тех, кто одобряет использование ИИ везде, но я рад его появлению (по крайней мере, пока он не лишит меня работы&nbsp;:-)). Для меня он стал помощником, который помогает воплотить мои идеи во что-то реальное.</p>
-      <p>Я использую ИИ и для разработки решений в своей профессиональной жизни, но этими проектами, понятно, поделиться тут не могу. Остальное, что я навайбкодил, будет лежать на этом сайте.</p>
+      <p data-t="a1"></p>
+      <p data-t="a2"></p>
+      <p data-t="a3"></p>
     </div>
   </section>
 
   <section class="projects" id="projects">
-    <h2>Проекты</h2>
-    <p>Эти проекты в первую очередь делались под мои жизненные задачи и не задумывались как что-то коммерческое. В некоторых я вижу коммерческий потенциал и был бы рад его реализовать. В описании таких проектов я говорю об этом открыто.</p>
+    <h2 data-t="projects"></h2>
+    <p data-t="pIntro"></p>
     <div class="cards" id="cards"></div>
   </section>
 </main>
 
 <footer id="contacts">
-  <h2>Контакты</h2>
+  <h2 data-t="contacts"></h2>
   <div class="contacts" id="links"></div>
   <p class="label end" data-name></p>
 </footer>
 
 <script>
+const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -228,49 +295,76 @@ const el = (tag, cls, text) => {
 };
 const link = (href, text) => { const a = el("a", "", text); a.href = href; return a; };
 
-document.querySelectorAll("[data-name]").forEach(n =>
-  n.append(SITE.name || el("span", "todo", "Ваше имя")));
-
-document.getElementById("links").append(
-  SITE.github ? link(SITE.github, "GitHub") : el("span", "todo", "Ссылка на GitHub"),
-  SITE.email ? link("mailto:" + SITE.email, SITE.email) : el("span", "todo", "Почта"));
-
-// Две одинаковые половины дают бесшовную бегущую строку
-const words = ["Операционные системы", "Игры", "Разработка", "Идеи", "Жизненные задачи"];
-for (let half = 0; half < 2; half++) {
-  const ul = el("ul");
-  [...words, ...words].forEach(w => ul.append(el("li", "", w)));
-  document.getElementById("track").append(ul);
-}
-
-// Обложки-заглушки для проектов без скриншота
 const COVERS = [
   '<path fill="#FCD758" d="M0 0h320v200H0z"/><path fill="#2C2C2C" d="M70 40h180v120H70z"/><path fill="#F5F1E3" d="M78 68h164v84H78z"/><path fill="#BC2C2C" d="M78 48h164v14H78z"/><circle cx="160" cy="110" r="28" fill="#5DA4C9"/>',
   '<path fill="#5DA4C9" d="M0 0h320v200H0z"/><path fill="#2C2C2C" d="M60 50h200v100H60z"/><path fill="#F5F1E3" d="M95 72h22v17h17v22h-17v17H95v-17H78V89h17z"/><circle cx="196" cy="112" r="15" fill="#BC2C2C"/><circle cx="230" cy="88" r="15" fill="#FCD758"/>',
   '<path fill="#BC2C2C" d="M0 0h320v200H0z"/><path fill="none" stroke="#F5F1E3" stroke-width="22" d="M118 48l-52 52 52 52M202 48l52 52-52 52"/><path stroke="#FCD758" stroke-width="22" d="M178 40l-36 120"/>'
 ];
 
-PROJECTS.forEach((p, i) => {
-  const card = el("article", "card"), cover = el("div", "cover"), box = el("div", "card-in");
-  const stub = '<svg class="gray" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + COVERS[i % COVERS.length] + '</svg>';
-  if (p.image) {
-    const img = el("img", "gray");
-    img.src = p.image; img.alt = "Скриншот: " + p.title; img.loading = "lazy";
-    cover.append(img);
-    img.onerror = () => cover.innerHTML = stub;
-  } else {
-    cover.innerHTML = stub;
+function render(lang) {
+  const t = T[lang];
+  const pick = v => (v && typeof v === "object") ? (v[lang] || v.ru || "") : (v || "");
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.querySelectorAll("[data-t]").forEach(n => n.textContent = t[n.dataset.t]);
+  document.querySelectorAll("[data-t-label]").forEach(n => n.setAttribute("aria-label", t[n.dataset.tLabel]));
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+
+  document.querySelectorAll("[data-name]").forEach(n =>
+    n.replaceChildren(SITE.name || el("span", "todo", t.todoName)));
+
+  $("links").replaceChildren(
+    SITE.github ? link(SITE.github, "GitHub") : el("span", "todo", t.todoGithub),
+    SITE.email ? link("mailto:" + SITE.email, SITE.email) : el("span", "todo", t.todoEmail));
+
+  // Две одинаковые половины дают бесшовную бегущую строку
+  $("track").replaceChildren();
+  for (let half = 0; half < 2; half++) {
+    const ul = el("ul");
+    [...t.marquee, ...t.marquee].forEach(w => ul.append(el("li", "", w)));
+    $("track").append(ul);
   }
-  const links = el("div", "links");
-  if (p.link) links.append(link(p.link, "Открыть проект"));
-  if (p.code) links.append(link(p.code, "Код на GitHub"));
-  if (!p.link && !p.code) links.append(el("span", "label todo", "Ссылка на проект"));
-  box.append(
-    el("span", "label tag" + (p.potential ? " yes" : ""), p.potential ? "Вижу коммерческий потенциал" : "Для себя"),
-    el("h3", "", p.title), el("p", "", p.text), links);
-  card.append(cover, box);
-  document.getElementById("cards").append(card);
-});
+
+  $("cards").replaceChildren();
+  PROJECTS.forEach((p, i) => {
+    const card = el("article", "card"), cover = el("div", "cover"), box = el("div", "card-in");
+    const stub = '<svg class="gray" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + COVERS[i % COVERS.length] + '</svg>';
+    const image = pick(p.image);
+    if (image) {
+      const img = el("img", "gray");
+      img.src = image; img.alt = t.shot + p.title; img.loading = "lazy";
+      img.onerror = () => cover.innerHTML = stub;
+      cover.append(img);
+    } else {
+      cover.innerHTML = stub;
+    }
+    const links = el("div", "links"), main = pick(p.link), code = pick(p.code);
+    if (main) links.append(link(main, pick(p.linkText) || t.open));
+    if (code) links.append(link(code, t.code));
+    if (!main && !code) links.append(el("span", "label todo", t.todoLink));
+    box.append(
+      el("span", "label tag" + (p.potential ? " yes" : ""), p.potential ? t.potential : t.forMe),
+      el("h3", "", p.title), el("p", "", pick(p.text)), links);
+    card.append(cover, box);
+    $("cards").append(card);
+  });
+}
+
+/* Язык: из адреса (?lang=en), иначе последний выбранный, иначе язык браузера */
+function store(v) { try { v ? localStorage.setItem("lang", v) : 0; return localStorage.getItem("lang"); } catch (e) { return null; } }
+const fromUrl = new URLSearchParams(location.search).get("lang");
+let lang = T[fromUrl] ? fromUrl : T[store()] ? store() : (navigator.language || "").toLowerCase().startsWith("ru") ? "ru" : "en";
+render(lang);
+
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
+  lang = b.dataset.lang;
+  store(lang);
+  const u = new URL(location.href);
+  u.searchParams.set("lang", lang);
+  try { history.replaceState(null, "", u); } catch (e) {}
+  const go = () => render(lang);
+  document.startViewTransition ? document.startViewTransition(go) : go();
+}));
 </script>
 </body>
 </html>
