@@ -30,7 +30,8 @@ const SITE = {
    image: скриншот, файл лежит рядом с index.html.
           Если пусто, рисуется обложка-заглушка.
    link / linkText: главная кнопка проекта (linkText можно не писать)
-   code: ссылка на код на GitHub (можно оставить "")            */
+   code: ссылка на код на GitHub (можно оставить "")
+   page: своя страница проекта на сайте, например "move.html"   */
 const PROJECTS = [
   {
     title: "LofiGym",
@@ -51,6 +52,7 @@ const PROJECTS = [
     },
     potential: false,
     image: { ru: "move-ru.jpg", en: "move-en.jpg" },
+    page: "move.html",
     link: "https://github.com/lofigym/move/releases",
     linkText: { ru: "Скачать APK", en: "Download the APK" },
     code: "https://github.com/lofigym/move"
@@ -72,7 +74,7 @@ const T = {
     a3: "Я использую ИИ и для разработки решений в своей профессиональной жизни, но этими проектами, понятно, поделиться тут не могу. Остальное, что я навайбкодил, будет лежать на этом сайте.",
     pIntro: "Эти проекты в первую очередь делались под мои жизненные задачи и не задумывались как что-то коммерческое. В некоторых я вижу коммерческий потенциал и был бы рад его реализовать. В описании таких проектов я говорю об этом открыто.",
     forMe: "Для себя", potential: "Вижу коммерческий потенциал",
-    open: "Открыть проект", code: "Код на GitHub", shot: "Скриншот: ",
+    open: "Открыть проект", more: "Подробнее", code: "Код на GitHub", shot: "Скриншот: ",
     todoName: "Ваше имя", todoGithub: "Ссылка на GitHub", todoEmail: "Почта", todoLink: "Ссылка на проект"
   },
   en: {
@@ -88,7 +90,7 @@ const T = {
     a3: "I also use AI to build solutions in my day job, but for obvious reasons I can't share those projects here. Everything else I've vibe-coded will live on this site.",
     pIntro: "These projects were made first of all for my own everyday needs and were never meant to be commercial. In some of them I do see commercial potential and would be glad to develop it. When that's the case, the project description says so openly.",
     forMe: "Made for me", potential: "I see commercial potential",
-    open: "Open the project", code: "Code on GitHub", shot: "Screenshot: ",
+    open: "Open the project", more: "Read more", code: "Code on GitHub", shot: "Screenshot: ",
     todoName: "Your name", todoGithub: "GitHub link", todoEmail: "Email", todoLink: "Project link"
   }
 };
@@ -179,7 +181,9 @@ h2 { font-size: clamp(44px, 8vw, 112px); }
 .tag.yes { background: var(--yellow); }
 .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 20px; font-weight: 600; }
 .links a { text-decoration-thickness: 3px; text-underline-offset: 5px; }
-.links a:hover { color: var(--red); }
+.links a:hover, .card h3 a:hover { color: var(--red); }
+.card h3 a { text-decoration: none; }
+.links a:first-child { font-weight: 800; }
 
 /* Пока проект один, карточка разворачивается на всю ширину */
 @media (min-width: 821px) {
@@ -339,12 +343,15 @@ function render(lang) {
       cover.innerHTML = stub;
     }
     const links = el("div", "links"), main = pick(p.link), code = pick(p.code);
+    const page = p.page ? p.page + "?lang=" + lang : "";
+    if (page) links.append(link(page, t.more));
     if (main) links.append(link(main, pick(p.linkText) || t.open));
     if (code) links.append(link(code, t.code));
-    if (!main && !code) links.append(el("span", "label todo", t.todoLink));
+    if (!main && !code && !page) links.append(el("span", "label todo", t.todoLink));
     box.append(
       el("span", "label tag" + (p.potential ? " yes" : ""), p.potential ? t.potential : t.forMe),
-      el("h3", "", p.title), el("p", "", pick(p.text)), links);
+      page ? (() => { const h = el("h3"); h.append(link(page, p.title)); return h; })() : el("h3", "", p.title),
+      el("p", "", pick(p.text)), links);
     card.append(cover, box);
     $("cards").append(card);
   });
